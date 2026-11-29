@@ -37,4 +37,3 @@ class UserSerializer(serializers.ModelSerializer):
             "id",
             "email",
         ]
-...

@@ -6,7 +6,6 @@ from rest_framework_simplejwt.views import (
 
 from .views import UserProfileView, UserRegistrationView
 
-
 urlpatterns = [
     path(
         "register/",

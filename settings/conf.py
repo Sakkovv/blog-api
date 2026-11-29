@@ -2,7 +2,6 @@ from pathlib import Path
 
 from decouple import AutoConfig
 
-
 BASE_DIR = Path(__file__).resolve().parent.parent
 SETTINGS_DIR = BASE_DIR / "settings"
 

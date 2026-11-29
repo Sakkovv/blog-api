@@ -1,19 +1,10 @@
 from pathlib import Path
 
-from .conf import (
-    DB_HOST,
-    DB_NAME,
-    DB_PASSWORD,
-    DB_PORT,
-    DB_USER,
-    REDIS_URL,
-    SECRET_KEY,
-)
-
+from .conf import 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = SECRET_KEY
+SECRET_KEY = conf.SECRET_KEY
 
 ALLOWED_HOSTS: list[str] = []
 
