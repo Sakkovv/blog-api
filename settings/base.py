@@ -1,12 +1,15 @@
+from datetime import timedelta
 from pathlib import Path
 
-from .conf import conf
+from . import conf
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = conf.SECRET_KEY
 
 ALLOWED_HOSTS: list[str] = []
+ACCESS_TOKEN_LIFETIME_MINUTES = 15
+REFRESH_TOKEN_LIFETIME_DAYS = 1
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -103,4 +106,20 @@ REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": (
         "rest_framework_simplejwt.authentication.JWTAuthentication",
     ),
+    "DEFAULT_PERMISSION_CLASSES": (
+        "rest_framework.permissions.IsAuthenticated",
+    ),
 }
+SIMPLE_JWT = {
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=ACCESS_TOKEN_LIFETIME_MINUTES),
+    "REFRESH_TOKEN_LIFETIME":timedelta(days=REFRESH_TOKEN_LIFETIME_DAYS),
+}
+
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.redis.RedisCache",
+        "LOCATION": conf.REDIS_URL,
+    }
+}
+CELERY_BROKER_URL = conf.REDIS_URL
+DEFAULT_FROM_EMAIL = "nonreply@blog.local"
