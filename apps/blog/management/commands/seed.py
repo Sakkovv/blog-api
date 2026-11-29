@@ -1,13 +1,11 @@
 import random
 
-from apps.auths.models import User
 from django.core.management.base import BaseCommand
 from django.utils.text import slugify
 
+from apps.auths.models import User
 from apps.blog.models import Category, Comment, Post, Tag
 from settings.conf import SEED_PASSWORD
-
-
 
 SEED_USERS = [
     ("emily.johnson@example.com", "Emily", "Johnson", False),
