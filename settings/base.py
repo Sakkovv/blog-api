@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from .conf import 
+from .conf import conf
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -53,11 +53,11 @@ WSGI_APPLICATION = "settings.wsgi.application"
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
-        "NAME": DB_NAME,
-        "USER": DB_USER,
-        "PASSWORD": DB_PASSWORD,
-        "HOST": DB_HOST,
-        "PORT": DB_PORT,
+        "NAME": conf.DB_NAME,
+        "USER": conf.DB_USER,
+        "PASSWORD": conf.DB_PASSWORD,
+        "HOST": conf.DB_HOST,
+        "PORT": conf.DB_PORT,
     }
 }
 

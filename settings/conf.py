@@ -22,3 +22,4 @@ REDIS_URL = config(
     "BLOG_REDIS_URL",
     default="redis://localhost:6379/0",
 )
+SEED_PASSWORD = config("SEED_PASSWORD", default="SeedPassword123!")
