@@ -1,4 +1,4 @@
-\# Blog API
+\# Blog API(Django REST FRAMEWORK + REDIS + CELERY)
 
 
 
@@ -58,6 +58,8 @@ Categories
 Tags
 Posts
 Comments
+
+
 
 
 

@@ -1,0 +1,374 @@
+{
+  "info": {
+    "name": "Blog API — Homework 4",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    },
+    {
+      "key": "access_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "refresh_token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"Emily.Johnson@Example.com\",\n  \"password\": \"StrongPass123!\",\n  \"first_name\": \"Emily\",\n  \"last_name\": \"Johnson\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auths/v1/users/register",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auths", "v1", "users", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const accessToken = pm.response.headers.get('X-Access-Token');",
+                  "const refreshToken = pm.response.headers.get('X-Refresh-Token');",
+                  "if (accessToken) { pm.collectionVariables.set('access_token', accessToken); }",
+                  "if (refreshToken) { pm.collectionVariables.set('refresh_token', refreshToken); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"emily.johnson@example.com\",\n  \"password\": \"StrongPass123!\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auths/v1/users/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auths", "v1", "users", "login"]
+            }
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const accessToken = pm.response.headers.get('X-Access-Token');",
+                  "if (accessToken) { pm.collectionVariables.set('access_token', accessToken); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh\": \"{{refresh_token}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auths/v1/token/refresh",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auths", "v1", "token", "refresh"]
+            }
+          }
+        },
+        {
+          "name": "Get Me",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/auths/v1/users/me",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auths", "v1", "users", "me"]
+            }
+          }
+        },
+        {
+          "name": "Update Me",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"Emily\",\n  \"last_name\": \"Williams\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auths/v1/users/me",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auths", "v1", "users", "me"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Blog",
+      "item": [
+        {
+          "name": "List Categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/blog/v1/categories",
+              "host": ["{{base_url}}"],
+              "path": ["api", "blog", "v1", "categories"]
+            }
+          }
+        },
+        {
+          "name": "List Tags",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/blog/v1/tags",
+              "host": ["{{base_url}}"],
+              "path": ["api", "blog", "v1", "tags"]
+            }
+          }
+        },
+        {
+          "name": "List Posts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/blog/v1/posts",
+              "host": ["{{base_url}}"],
+              "path": ["api", "blog", "v1", "posts"],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "django",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Post",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"My first API post\",\n  \"body\": \"Text of the post.\",\n  \"category\": 1,\n  \"tags\": [1],\n  \"status\": \"draft\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/blog/v1/posts",
+              "host": ["{{base_url}}"],
+              "path": ["api", "blog", "v1", "posts"]
+            }
+          }
+        },
+        {
+          "name": "Retrieve Post",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/blog/v1/posts/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "blog", "v1", "posts", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Post",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"published\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/blog/v1/posts/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "blog", "v1", "posts", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Post",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/blog/v1/posts/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "blog", "v1", "posts", "1"]
+            }
+          }
+        },
+        {
+          "name": "List Post Comments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/blog/v1/posts/1/comments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "blog", "v1", "posts", "1", "comments"]
+            }
+          }
+        },
+        {
+          "name": "Create Post Comment",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"body\": \"Great post!\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/blog/v1/posts/1/comments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "blog", "v1", "posts", "1", "comments"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
