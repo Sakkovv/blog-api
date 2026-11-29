@@ -21,6 +21,7 @@ from .serializers import (
     PostWriteSerializer,
     TagSerializer,
 )
+from .tasks import send_comment_notification_task
 
 
 class CategoryViewSet(ViewHelperMixin, ViewSet):
@@ -432,6 +433,7 @@ class PostViewSet(ViewHelperMixin, ViewSet):
         serializer = CommentBodySerializer(data=request.data)
         self.get_validated_data(serializer)
         comment = serializer.save(post=post, author=request.user)
+        send_comment_notification_task.delay(comment.pk)
         created_comment = Comment.objects.select_related("author", "post").get(
             pk=comment.pk
         )
@@ -503,6 +505,7 @@ class CommentViewSet(ViewHelperMixin, ViewSet):
             raise NotFound(detail="Post not found.")
 
         comment = serializer.save(author=request.user)
+        send_comment_notification_task.delay(comment.pk)
         created_comment = self._get_base_queryset().get(pk=comment.pk)
         return Response(
             CommentSerializer(created_comment).data,
